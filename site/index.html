@@ -54,7 +54,8 @@
     .brand { display: flex; align-items: center; justify-self: start; gap: 12px; text-decoration: none; }
     .brand-mark { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid var(--ink); color: var(--ink); font: 700 .82rem/1 "Consolas", monospace; }
     .brand strong { display: block; font-family: "Constantia", "Iowan Old Style", Georgia, serif; font-size: 1.18rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
-    .nav { display: flex; justify-content: center; gap: 34px; }
+    .nav { display: flex; justify-content: center; gap: 24px; }
+    @media (max-width: 1100px) { .nav { display: none; } }
     .nav a { position: relative; color: var(--ink); font-family: "Baskerville", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Songti SC", "STSong", "SimSun", serif; font-size: .82rem; font-weight: 550; letter-spacing: 0; text-decoration: none; text-transform: none; }
     .nav a::after { position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; content: ""; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 250ms ease; }
     .nav a:hover::after, .nav a:focus-visible::after, .nav a.is-active::after { transform: scaleX(1); transform-origin: left; }
@@ -137,8 +138,14 @@
         <span><strong>Jialiang Li's RecAgent</strong></span>
       </a>
       <nav class="nav" aria-label="Project navigation">
-        <a href="#principles" data-en="Design" data-zh="设计">Design</a>
-        <a href="#loop" data-en="Implementation" data-zh="实现">Implementation</a>
+        <a href="#data" data-en="Data" data-zh="数据">Data</a>
+        <a href="#model" data-en="Model" data-zh="模型">Model</a>
+        <a href="#training" data-en="Training" data-zh="训练">Training</a>
+        <a href="#inference" data-en="Inference" data-zh="推理">Inference</a>
+        <a href="#harness" data-en="Harness" data-zh="Harness">Harness</a>
+        <a href="#eval" data-en="Eval" data-zh="评测">Eval</a>
+        <a href="#safety" data-en="Safety" data-zh="安全">Safety</a>
+        <a href="#ops" data-en="Ops" data-zh="运维">Ops</a>
       </nav>
       <div class="controls">
         <button class="control" type="button" data-language><span data-language-current="en">EN</span><span class="language-divider">/</span><span data-language-current="zh">中文</span></button>
@@ -201,35 +208,45 @@
         </div>
       </div>
       <div class="stages">
-        <article class="stage">
+        <article class="stage" id="data">
           <div class="stage-index">01 / DATA</div>
           <h3 data-en="Behavior &amp; context" data-zh="行为与上下文">Behavior &amp; context</h3>
           <p data-en="User events, item graphs, session context, creator supply." data-zh="用户行为、内容图谱、会话上下文与创作者供给。">User events, item graphs, session context, creator supply.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="model">
           <div class="stage-index">02 / MODELS</div>
           <h3 data-en="Understand &amp; generate" data-zh="理解与生成">Understand &amp; generate</h3>
           <p data-en="User/item encoders, generative recommender, ranking policy." data-zh="用户与内容编码器、生成式推荐与排序策略。">User/item encoders, generative recommender, ranking policy.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="training">
           <div class="stage-index">03 / TRAINING</div>
           <h3 data-en="Optimize preferences" data-zh="优化偏好">Optimize preferences</h3>
           <p data-en="Preference learning, long-term rewards, exploration policies." data-zh="偏好学习、长期奖励与探索策略。">Preference learning, long-term rewards, exploration policies.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="inference">
           <div class="stage-index">04 / INFERENCE</div>
           <h3 data-en="Candidate to feed" data-zh="候选到信息流">Candidate to feed</h3>
           <p data-en="Candidate generation, constrained reranking, online serving." data-zh="候选生成、约束重排与在线服务。">Candidate generation, constrained reranking, online serving.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="harness">
           <div class="stage-index">05 / HARNESS</div>
           <h3 data-en="Supply &amp; controls" data-zh="供给与控制">Supply &amp; controls</h3>
           <p data-en="Inventory, freshness, experimentation, creator supply tools." data-zh="库存、新鲜度、实验与创作者供给工具。">Inventory, freshness, experimentation, creator supply tools.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="eval">
           <div class="stage-index">06 / EVAL</div>
           <h3 data-en="Long-term value" data-zh="长期价值">Long-term value</h3>
           <p data-en="Relevance, diversity, retention, ecosystem health." data-zh="相关性、多样性、留存与生态健康。">Relevance, diversity, retention, ecosystem health.</p>
+        </article>
+        <article class="stage" id="safety">
+          <div class="stage-index">07 / SAFETY</div>
+          <h3 data-en="Manipulation and shilling drills" data-zh="操纵与刷量演练">Manipulation and shilling drills</h3>
+          <p data-en="Red teams simulate shilling, feedback loops and filter-bubble amplification; blue teams audit exposure diversity and demotion guards before release." data-zh="红队模拟刷量、反馈闭环与信息茧房放大；蓝队在上线前审计曝光多样性与降权护栏。">Red teams simulate shilling, feedback loops and filter-bubble amplification; blue teams audit exposure diversity and demotion guards before release.</p>
+        </article>
+        <article class="stage" id="ops">
+          <div class="stage-index">08 / OPS</div>
+          <h3 data-en="Policy canaries with drift alarms" data-zh="策略金丝雀与漂移告警">Policy canaries with drift alarms</h3>
+          <p data-en="Engagement-vs-satisfaction drift, exposure audits and policy canaries roll back automatically when guardrails breach." data-zh="监控参与度与满意度的偏离、曝光审计，策略金丝雀在护栏越界时自动回滚。">Engagement-vs-satisfaction drift, exposure audits and policy canaries roll back automatically when guardrails breach.</p>
         </article></div>
     </section>
   </main>
